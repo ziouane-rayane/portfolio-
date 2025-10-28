@@ -11,7 +11,7 @@ export default function Portfolio() {
   const [competences, setCompetences] = useState<any[]>([]);
   const [clients, setClients] = useState<any[]>([]);
 
-  const API_URL = "http://localhost:1337/api";
+  const API_URL = `${process.env.NEXT_PUBLIC_STRAPI_URL}/api`;
 
   async function getProfil() {
     try {
@@ -73,7 +73,7 @@ export default function Portfolio() {
                 initial={{ scale: 0 }}
                 animate={{ scale: 1 }}
                 transition={{ duration: 0.5, delay: 0.2 }}
-                src={`http://localhost:1337${profil.photo.url}`}
+                src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${profil.photo.url}`}
                 alt={profil.photo.alternativeText || profil.nom}
                 className="w-40 h-40 rounded-full object-cover border-4 border-blue-600 shadow-lg"
               />
@@ -160,7 +160,7 @@ export default function Portfolio() {
               >
                 {projet.image && projet.image.length > 0 && projet.image[0]?.url && (
                   <img
-                    src={`http://localhost:1337${projet.image[0].url}`}
+                    src={`${process.env.NEXT_PUBLIC_STRAPI_URL}${projet.image[0].url}`}
                     alt={projet.titre}
                     className="w-full h-48 object-cover"
                   />
